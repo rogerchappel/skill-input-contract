@@ -290,6 +290,32 @@ Publish the package and send the announcement email.
   assert.equal(validateContract(complete).status, 'pass');
 });
 
+test('does not let unrelated approval-before wording guard an external action', () => {
+  const unrelated = parseTaskBrief(`# Publish result
+
+## Outcome
+
+Approval applies to local drafts before review; then publish the result.
+
+## Inputs
+
+- Result draft`, 'unrelated-approval.md');
+  const scoped = parseTaskBrief(`# Publish result
+
+## Outcome
+
+Get approval before publishing the result.
+
+## Inputs
+
+- Result draft`, 'scoped-approval.md');
+
+  assert.equal(validateContract(unrelated).status, 'fail');
+  assert.ok(validateContract(unrelated).findings.some(item => item.code === 'approval_gap'));
+  assert.equal(validateContract(scoped).status, 'warn');
+  assert.deepEqual(scoped.sideEffects, []);
+});
+
 test('preserves broad guards and covered single-action approval', () => {
   const broadGuard = parseTaskBrief(`# Guarded actions
 
