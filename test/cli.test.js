@@ -61,6 +61,22 @@ test('writes JSON output with options before or after the positional input', () 
   }
 });
 
+test('reports output write failures concisely with a non-validation error status', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'skill-input-contract-'));
+  try {
+    for (const output of [path.join(directory, 'missing', 'report.json'), directory]) {
+      const result = run([fixture, '--output', output]);
+      assert.equal(result.status, 1);
+      assert.equal(result.stdout, '');
+      assert.match(result.stderr, /^skill-input-contract: /);
+      assert.equal(result.stderr.trim().split('\n').length, 1);
+      assert.doesNotMatch(result.stderr, /\bat\s+\S+\s*\(/);
+    }
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test('rejects unsupported formats with a usage error', () => {
   const result = run([fixture, '--format', 'yaml']);
   assert.equal(result.status, 1);
