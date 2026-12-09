@@ -121,6 +121,35 @@ Who should receive it?
   assert.equal(validateContract(contract).status, 'pass');
 });
 
+test('fenced headings cannot redirect real section parsing', () => {
+  const contract = parseTaskBrief(`# Task brief
+
+## Outcome
+
+Validate fenced Markdown headings correctly.
+
+## Inputs
+
+- Real input
+
+## Actions
+
+\`\`\`markdown
+## Verification
+- Fenced fake verification
+## Inputs
+- Fenced fake input
+\`\`\`
+
+## Verification
+
+- Real verification
+`);
+
+  assert.deepEqual(contract.inputs, ['Real input']);
+  assert.deepEqual(contract.verification, ['Real verification']);
+});
+
 test('requires a matching fence character and sufficient closing length', () => {
   const contract = parseTaskBrief(`# Local report
 

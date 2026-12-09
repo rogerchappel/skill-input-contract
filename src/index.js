@@ -63,7 +63,6 @@ export function parseTaskBrief(text, source = 'inline') {
     return normalizeContract(contract, source);
   }
   const normalized = stripFencedCodeBlocks(input.replace(/\r\n?|\n/g, '\n'));
-
   const sections = splitSections(normalized);
   const title = firstHeading(normalized) || basename(source);
   const allBullets = collectBullets(sections);
