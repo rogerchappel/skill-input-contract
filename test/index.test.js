@@ -71,6 +71,47 @@ Validate exact Markdown section routing.
   assert.equal(validateContract(contract).status, 'pass');
 });
 
+test('aggregates repeated exact recognized headings while ignoring decorated headings', () => {
+  const contract = parseTaskBrief(`# Repeated sections
+
+## Outcome
+
+Extract every input section.
+
+## Inputs
+
+- first input
+
+## Actions
+
+- first action
+
+## Inputs
+
+- second input
+
+## Inputs (required)
+
+- rejected decorated input
+
+## Actions
+
+- second action
+
+## Verification
+
+- first check
+
+## Verification
+
+- second check
+`);
+
+  assert.deepEqual(contract.inputs, ['first input', 'second input']);
+  assert.deepEqual(contract.requestedActions, ['first action', 'second action']);
+  assert.deepEqual(contract.verification, ['first check', 'second check']);
+});
+
 test('CLI does not populate contract fields from negative or decorated headings', () => {
   const result = spawnSync(process.execPath, ['src/cli.js', 'fixtures/negative-section-headings.md'], {
     cwd: process.cwd(),
