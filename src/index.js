@@ -130,8 +130,9 @@ export function scoreContract(contract) {
 }
 
 export function renderMarkdown(contract, validation = validateContract(contract)) {
-  const line = (items, empty = '- None listed') => items.length ? items.map(item => `- ${item}`).join('\n') : empty;
-  return `# ${contract.title}\n\nStatus: ${validation.status}\n\n## Outcome\n\n${contract.outcome}\n\n## Inputs\n\n${line(contract.inputs)}\n\n## Constraints\n\n${line(contract.constraints)}\n\n## Side Effects\n\n${line(contract.sideEffects)}\n\n## Approval Requirements\n\n${line(contract.approvalsRequired)}\n\n## Verification\n\n${line(contract.verification)}\n\n## Findings\n\n${validation.findings.length ? validation.findings.map(f => `- ${f.level}: ${f.code} - ${f.message}`).join('\n') : '- pass: contract is ready for agent use'}\n`;
+  const text = value => String(value).replace(/[\r\n\t]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  const line = (items, empty = '- None listed') => items.length ? items.map(item => `- ${text(item)}`).join('\n') : empty;
+  return `# ${text(contract.title)}\n\nStatus: ${text(validation.status)}\n\n## Outcome\n\n${text(contract.outcome)}\n\n## Inputs\n\n${line(contract.inputs)}\n\n## Constraints\n\n${line(contract.constraints)}\n\n## Side Effects\n\n${line(contract.sideEffects)}\n\n## Approval Requirements\n\n${line(contract.approvalsRequired)}\n\n## Verification\n\n${line(contract.verification)}\n\n## Findings\n\n${validation.findings.length ? validation.findings.map(f => `- ${text(f.level)}: ${text(f.code)} - ${text(f.message)}`).join('\n') : '- pass: contract is ready for agent use'}\n`;
 }
 
 export function toJsonReport(contract) {
