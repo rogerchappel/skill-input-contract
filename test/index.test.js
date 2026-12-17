@@ -826,6 +826,26 @@ test('renders markdown report', () => {
   assert.match(report, /Task brief/);
 });
 
+test('keeps multiline and Markdown-structural values bounded in rendered reports', () => {
+  const contract = {
+    title: 'Title\n## Forged section',
+    outcome: 'Outcome\n- forged entry',
+    inputs: ['input\n- injected item'],
+    constraints: ['constraint\n## Forged heading'],
+    sideEffects: ['effect\n- injected effect'],
+    approvalsRequired: ['approval\n# forged title'],
+    verification: ['verify\n- injected verification']
+  };
+  const validation = { status: 'pass\n## Fake status', findings: [{ level: 'warn', code: 'test', message: 'message\n- injected finding' }] };
+  const report = renderMarkdown(contract, validation);
+
+  assert.equal((report.match(/^## /gm) ?? []).length, 7);
+  assert.doesNotMatch(report, /\n- (?:forged|injected)/);
+  assert.doesNotMatch(report, /\n# forged/);
+  assert.match(report, /# Title ## Forged section/);
+  assert.match(report, /- input - injected item/);
+});
+
 test('includes a bounded readiness score in JSON reports', () => {
   const contract = parseTaskBrief(fs.readFileSync('fixtures/task-brief.md', 'utf8'), 'fixtures/task-brief.md');
   assert.equal(scoreContract(contract), 100);
