@@ -781,6 +781,16 @@ test('detects affirmative external actions after negated sequence steps', () => 
   }
 });
 
+test('detects an affirmative action coordinated after a negated action with and', () => {
+  const outcome = 'Do not publish the draft and send the report.';
+  const contract = parseTaskBrief(`# Mixed actions\n\n## Outcome\n\n${outcome}\n\n## Inputs\n\n- source file\n\n## Verification\n\n- inspect result`);
+  const result = validateContract(contract);
+
+  assert.deepEqual(contract.sideEffects, [outcome]);
+  assert.equal(result.status, 'fail');
+  assert.ok(result.findings.some(item => item.code === 'approval_gap'));
+});
+
 test('keeps shared-negation conjunctions non-side-effects', () => {
   const outcome = 'Do not send the draft or publish it.';
   const contract = parseTaskBrief(`# Local preparation\n\n## Outcome\n\n${outcome}\n\n## Inputs\n\n- source file\n\n## Verification\n\n- inspect draft`);

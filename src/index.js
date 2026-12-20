@@ -12,7 +12,7 @@ const EXTERNAL_SIDE_EFFECT_PATTERNS = [
   /\b(?:upload|uploads|uploaded|uploading)\b/gi
 ];
 const NEGATION_PATTERN = /\b(?:not|never|without|cannot|can't|do not|don't|does not|doesn't|did not|didn't)\b/i;
-const ACTION_CLAUSE_SPLIT_PATTERN = /^\s*without\b[^,]*,\s*|\b(?:but|however|yet)\b|,\s*(?=(?:then|subsequently)\b)|[.;]/i;
+const ACTION_CLAUSE_SPLIT_PATTERN = /^\s*without\b[^,]*,\s*|\b(?:but|however|yet)\b|,\s*(?=(?:then|subsequently)\b)|\s+and\s+(?=(?:send|post|publish|delete|push|merge|email|notify|upload)\b)|[.;]/i;
 const WRITE_CLAUSE_SPLIT_PATTERN = /^\s*without\b[^,]*,\s*|\b(?:and|then|but|however|yet)\b|,|[.;]/i;
 const DURABLE_WRITE_PATTERN = /\b(?:write|writes|writing|wrote|written)\b/gi;
 const LOCAL_ONLY_WRITE_PATTERNS = [
