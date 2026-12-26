@@ -4,7 +4,11 @@ Generate a local, machine-checkable input contract before an agent starts work.
 
 ## Requirements
 
-Node.js 20 through 24 is supported (`>=20 <25`). CI tests every supported major version: Node.js 20, 21, 22, 23, and 24. Later major versions are unsupported until explicitly added to the tested range.
+The supported runtime policy follows Node.js LTS majors only. Node.js 22 and 24
+are supported (`>=22 <25`); CI tests both supported majors. Non-LTS majors,
+including Node.js 23 and 25, are unsupported, as are Node.js 20 and 21. A new
+major is supported only after it enters LTS and is added to both the engine range
+and CI matrix.
 
 ## Quickstart
 
