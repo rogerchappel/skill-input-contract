@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { loadTaskBrief, renderMarkdown, toJsonReport, validateContract } from './index.js';
 import fs from 'node:fs';
+import path from 'node:path';
 
 const args = process.argv.slice(2);
 const usage = 'Usage: skill-input-contract <brief.md|brief.json> [--format json|markdown] [--output <path>]';
@@ -20,6 +21,9 @@ try {
 }
 
 try {
+  if (options.output && path.resolve(options.output) === path.resolve(options.file)) {
+    throw new Error('output path must not match input path');
+  }
   const contract = loadTaskBrief(options.file);
   const validation = validateContract(contract);
   const report = options.format === 'markdown'
