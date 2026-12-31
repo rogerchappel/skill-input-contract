@@ -61,6 +61,23 @@ test('writes JSON output with options before or after the positional input', () 
   }
 });
 
+test('rejects output paths that resolve to the input and preserves the brief', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'skill-input-contract-'));
+  const input = path.join(directory, 'brief.md');
+  const original = fs.readFileSync(fixture);
+  try {
+    fs.writeFileSync(input, original);
+    for (const output of [input, path.relative(process.cwd(), input)]) {
+      const result = run([input, '--output', output]);
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, /output path must not match input path/);
+      assert.deepEqual(fs.readFileSync(input), original);
+    }
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test('reports output write failures concisely with a non-validation error status', () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'skill-input-contract-'));
   try {
